@@ -2,9 +2,9 @@
 
 # Queue API 参考
 
-**版本: 0.1.6**
+**版本: 0.1.7**
 
-**最后修改日期: 2026-02-01**
+**最后修改日期: 2026-02-17**
 
 队列模块提供全面的队列系统，支持多种后端实现，实现分布式系统中可靠的消息传递和任务调度。
 
@@ -98,6 +98,10 @@ let queue_module = DMSCQueueModule::new(queue_config).await?;
 |:--------|:-------------|:--------|:--------|
 | `receive()` | 接收消息 | 无 | `DMSCResult<Option<DMSCQueueMessage>>` |
 | `receive_batch(max_count)` | 批量接收消息 | `max_count: usize` | `DMSCResult<Vec<DMSCQueueMessage>>` |
+| `ack(message_id)` | 确认消息 | `message_id: &str` | `DMSCResult<()>` |
+| `nack(message_id)` | 否定确认 | `message_id: &str` | `DMSCResult<()>` |
+| `pause()` | 暂停消费 | 无 | `DMSCResult<()>` |
+| `resume()` | 恢复消费 | 无 | `DMSCResult<()>` |
 
 ### DMSCQueueMessage
 

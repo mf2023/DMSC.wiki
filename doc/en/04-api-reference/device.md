@@ -2,9 +2,9 @@
 
 # Device API Reference
 
-**Version: 0.1.6**
+**Version: 0.1.7**
 
-**Last modified date: 2026-02-01**
+**Last modified date: 2026-02-17**
 
 The device module provides smart device control functionality, including device discovery, resource scheduling, and resource pool management.
 
@@ -426,7 +426,6 @@ Device control configuration.
 
 </div>
 
-- [README](./README.md): Module overview with API reference summary and quick navigation
 - [README](./README.md): Module overview with API reference summary and quick navigation
 - [auth](./auth.md): Authentication module handling user authentication and authorization
 - [cache](./cache.md): Cache module providing in-memory and distributed cache support

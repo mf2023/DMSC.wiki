@@ -7,9 +7,9 @@
 
 [English](../en/index.md) | 简体中文
 
-**Version: 0.1.6**
+**Version: 0.1.7**
 
-**最后更新日期: 2026-02-01**
+**最后更新日期: 2026-02-17**
 
 <a href="https://space.bilibili.com/3493284091529457" target="_blank">
     <img alt="BiliBili" src="https://img.shields.io/badge/BiliBili-Dunimd-00A1D6?style=flat-square&logo=bilibili"/>
@@ -144,7 +144,7 @@ DMSC 提供完整的 Python 绑定，支持通过 Python 使用所有核心功�
 **Python SDK 特性：**
 - 原生 Python 接口，无缝调用 Rust 核心
 - 支持同步和异步服务模块
-- 版本：**0.1.6**（需 Python 3.8+）
+- 版本：**0.1.7**（需 Python 3.8+）
 - 通过 [PyPI](https://pypi.org/project/dmsc/) 分发
 
 **快速开始：**

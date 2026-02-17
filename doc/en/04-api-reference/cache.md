@@ -2,9 +2,9 @@
 
 # Cache API Reference
 
-**Version: 0.1.6**
+**Version: 0.1.7**
 
-**Last modified date: 2026-02-01**
+**Last modified date: 2026-02-17**
 
 The cache module provides multi-backend cache abstraction, supporting memory, Redis, hybrid, and other cache backends.
 
@@ -35,7 +35,7 @@ The main interface for the cache module, providing unified access to cache servi
 
 | Method | Description | Parameters | Return Value |
 |:--------|:-------------|:--------|:--------|
-| `cache_manager()` | Get cache manager | None | `Arc<DMSCCacheManager>` |
+| `cache_manager()` | Get cache manager | None | `Arc<RwLock<DMSCCacheManager>>` |
 | `backend()` | Get current cache backend type | None | `DMSCCacheBackendType` |
 
 #### Usage Example
@@ -81,6 +81,23 @@ Cache manager, responsible for specific cache operations.
 | `stats()` | Get cache statistics | None | `DMSCCacheStats` |
 | `cleanup_expired()` | Cleanup expired cache | None | `DMSCResult<usize>` |
 | `get_or_set(key, ttl_seconds, factory)` | Get or set cache value | `key: &str`, `ttl_seconds: Option<u64>`, `factory: F` where `F: FnOnce() -> Fut`, `Fut: Future` | `DMSCResult<T>` |
+
+### DMSCCacheStats
+
+Cache statistics structure.
+
+#### Fields
+
+| Field | Type | Description |
+|:--------|:--------|:-------------|
+| `hits` | `u64` | Number of cache hits |
+| `misses` | `u64` | Number of cache misses |
+| `entries` | `usize` | Number of entries in cache |
+| `memory_usage_bytes` | `usize` | Memory usage in bytes |
+| `avg_hit_rate` | `f64` | Average hit rate (0.0-1.0) |
+| `hit_count` | `u64` | Total hit count |
+| `miss_count` | `u64` | Total miss count |
+| `eviction_count` | `u64` | Number of evicted entries |
 
 ### DMSCCacheConfig
 

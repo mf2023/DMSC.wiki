@@ -2,9 +2,9 @@
 
 # Cache API参考
 
-**Version: 0.1.6**
+**Version: 0.1.7**
 
-**Last modified date: 2026-02-01**
+**Last modified date: 2026-02-17**
 
 cache模块提供多后端缓存抽象，支持内存、Redis、混合等多种缓存后端。
 
@@ -35,7 +35,7 @@ cache模块包含以下子模块：
 
 | 方法 | 描述 | 参数 | 返回值 |
 |:--------|:-------------|:--------|:--------|
-| `cache_manager()` | 获取缓存管理器 | 无 | `Arc<DMSCCacheManager>` |
+| `cache_manager()` | 获取缓存管理器 | 无 | `Arc<RwLock<DMSCCacheManager>>` |
 | `backend()` | 获取当前使用的缓存后端类型 | 无 | `DMSCCacheBackendType` |
 
 #### 使用示例
@@ -81,6 +81,23 @@ let user = cache_manager.get_or_set("user:1", Some(3600), || async {
 | `stats()` | 获取缓存统计 | 无 | `DMSCCacheStats` |
 | `cleanup_expired()` | 清理过期缓存 | 无 | `DMSCResult<usize>` |
 | `get_or_set(key, ttl_seconds, factory)` | 获取或设置缓存值 | `key: &str`, `ttl_seconds: Option<u64>`, `factory: F` where `F: FnOnce() -> Fut`, `Fut: Future` | `DMSCResult<T>` |
+
+### DMSCCacheStats
+
+缓存统计数据结构。
+
+#### 字段
+
+| 字段 | 类型 | 描述 |
+|:--------|:--------|:-------------|
+| `hits` | `u64` | 缓存命中次数 |
+| `misses` | `u64` | 缓存未命中次数 |
+| `entries` | `usize` | 缓存中的条目数 |
+| `memory_usage_bytes` | `usize` | 内存使用量（字节） |
+| `avg_hit_rate` | `f64` | 平均命中率 (0.0-1.0) |
+| `hit_count` | `u64` | 命中计数 |
+| `miss_count` | `u64` | 未命中计数 |
+| `eviction_count` | `u64` | 驱逐条目数 |
 
 #### 使用示例
 

@@ -2,9 +2,9 @@
 
 # 核心概念
 
-**Version: 0.1.6**
+**Version: 0.1.7**
 
-**Last modified date: 2026-02-01**
+**Last modified date: 2026-02-17**
 
 本章深入介绍DMSC的核心设计理念和关键组件，帮助您更好地理解和使用DMSC框架。
 
@@ -66,7 +66,32 @@ DMSC 提供完整的 Python 绑定，支持通过 Python 使用所有核心功�
 - 支持同步和异步服务模块
 - 版本：**0.1.6**（需 Python 3.8+）
 
-### 1.6 模块组合
+### 1.6 C/C++ 模块支持
+
+DMSC 通过 `safer-ffi` crate 提供 C/C++ FFI 绑定，支持跨语言集成：
+
+| C/C++ 模块 | 对应 Rust 模块 | 描述 |
+|:-----------|:--------------|:-----|
+| `dmsc_c` | core | 核心运行时和服务上下文 |
+| `dmsc_c::auth` | auth | 认证与授权 |
+| `dmsc_c::cache` | cache | 多后端缓存抽象 |
+| `dmsc_c::config` | config | 配置管理 |
+| `dmsc_c::database` | database | 数据库操作 |
+| `dmsc_c::device` | device | 设备管理 |
+| `dmsc_c::fs` | fs | 文件系统操作 |
+| `dmsc_c::gateway` | gateway | API 网关功能 |
+| `dmsc_c::log` | log | 结构化日志 |
+| `dmsc_c::observability` | observability | 指标和追踪 |
+| `dmsc_c::queue` | queue | 消息队列操作 |
+| `dmsc_c::service_mesh` | service_mesh | 服务网格功能 |
+
+**C/C++ 模块特性：**
+- 通过 `safer-ffi` 生成头文件
+- 内存安全的 FFI 绑定
+- 支持 C99 和 C++11+
+- 版本：**0.1.6**（需要 `c` 特性）
+
+### 1.7 模块组合
 
 您可以根据应用需求，选择性地组合所需的模块：
 
